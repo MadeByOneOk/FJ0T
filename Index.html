@@ -1,0 +1,164 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>FJOT - Roblox Audio Archive</title>
+<style>
+*{box-sizing:border-box}
+body{
+  margin:0;
+  background:#101216;
+  color:#eee;
+  font-family:Arial,sans-serif;
+}
+header{
+  background:#191d24;
+  border-bottom:1px solid #303640;
+  padding:22px 7%;
+}
+.logo{font-size:30px;font-weight:900;color:#fff}
+.logo span{color:#00a2ff}
+.subtitle{color:#929eae;font-size:12px;margin-top:5px}
+nav{
+  background:#202630;
+  padding:13px 7%;
+  display:flex;
+  gap:25px;
+  border-bottom:1px solid #343c48;
+}
+nav a{color:#b8c3d1;text-decoration:none;font-size:14px}
+nav a:hover{color:#00a2ff}
+main{max-width:1050px;margin:35px auto;padding:0 18px}
+h1{font-size:26px;margin-bottom:8px}
+.description{color:#929eae;margin-bottom:25px}
+.search{
+  display:flex;
+  gap:10px;
+  margin-bottom:25px;
+}
+input{
+  background:#1c222b;
+  border:1px solid #394451;
+  border-radius:5px;
+  padding:14px;
+  color:white;
+  width:100%;
+  font-size:15px;
+}
+button{
+  background:#087fc4;
+  border:0;
+  color:white;
+  border-radius:5px;
+  padding:12px 18px;
+  cursor:pointer;
+  font-weight:bold;
+}
+button:hover{background:#009eea}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.tag{
+  background:#202a35;
+  border:1px solid #354454;
+  color:#b8c9d9;
+  border-radius:4px;
+  padding:7px 12px;
+  font-size:12px;
+}
+.section-title{
+  border-bottom:1px solid #343c48;
+  padding-bottom:12px;
+  margin-bottom:15px;
+}
+.audio-card{
+  background:#191e26;
+  border:1px solid #303a46;
+  border-radius:7px;
+  padding:19px;
+  margin-bottom:13px;
+}
+.audio-top{display:flex;justify-content:space-between;gap:15px}
+.audio-name{font-size:17px;font-weight:bold}
+.audio-id{color:#929eae;font-size:13px;margin-top:8px}
+.audio-tags{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.audio-tags span{
+  color:#75caff;background:#152b3b;
+  padding:5px 9px;border-radius:4px;font-size:11px
+}
+.copy{align-self:center;white-space:nowrap}
+footer{text-align:center;color:#657181;padding:35px;font-size:12px}
+@media(max-width:500px){
+  .audio-top{flex-direction:column}
+  .copy{align-self:flex-start}
+  nav{gap:15px}
+}
+</style>
+</head>
+<body>
+<header>
+  <div class="logo">FJOT<span>.</span></div>
+  <div class="subtitle">ROBLOX AUDIO ARCHIVE</div>
+</header>
+<nav>
+  <a href="#">Home</a>
+  <a href="#archive">Archive</a>
+  <a href="#categories">Categories</a>
+</nav>
+<main>
+  <h1>Roblox Audio Archive</h1>
+  <p class="description">Discover and browse archived Roblox audio IDs.</p>
+
+  <div class="search">
+    <input id="search" placeholder="Search songs, artists, or audio IDs..." oninput="filterAudio()">
+    <button onclick="filterAudio()">Search</button>
+  </div>
+
+  <div class="categories" id="categories">
+    <span class="tag">All Audio</span>
+    <span class="tag">Hyperpop</span>
+    <span class="tag">Sigilkore</span>
+    <span class="tag">Electronic</span>
+  </div>
+
+  <h2 class="section-title" id="archive">Recently Archived</h2>
+
+  <div id="audio-list">
+    <div class="audio-card" data-search="lungskull foreign 100825376629691 hyperpop sigilkore">
+      <div class="audio-top">
+        <div>
+          <div class="audio-name">Lungskull - Foreign</div>
+          <div class="audio-id">Audio ID: 100825376629691</div>
+          <div class="audio-tags">
+            <span>Hyperpop</span>
+            <span>Sigilkore</span>
+          </div>
+        </div>
+        <button class="copy" onclick="copyID('100825376629691',this)">Copy ID</button>
+      </div>
+    </div>
+  </div>
+
+  <p id="empty" style="display:none;color:#929eae">No matching audio found.</p>
+</main>
+<footer>FJOT © 2026 · Roblox Audio Archive</footer>
+<script>
+function copyID(id,button){
+  navigator.clipboard.writeText(id);
+  button.textContent="Copied!";
+  setTimeout(()=>button.textContent="Copy ID",1200);
+}
+function filterAudio(){
+  const query=document.getElementById("search").value.toLowerCase();
+  const cards=document.querySelectorAll(".audio-card");
+  let visible=0;
+  cards.forEach(card=>{
+    const match=card.dataset.search.includes(query);
+    card.style.display=match?"block":"none";
+    if(match)visible++;
+  });
+  document.getElementById("empty").style.display=visible?"none":"block";
+}
+</script>
+</body>
+</html>
