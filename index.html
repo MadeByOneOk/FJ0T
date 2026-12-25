@@ -6,342 +6,249 @@
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>FJOT - Roblox Audio Archive</title>
-
 <style>
 *{box-sizing:border-box}
-body{
-  margin:0;
-  background:#101216;
-  color:#eee;
-  font-family:Arial,sans-serif;
-}
-header{
-  background:#191d24;
-  border-bottom:1px solid #303640;
-  padding:22px 7%;
-}
+body{margin:0;background:#101216;color:#eee;font-family:Arial,sans-serif}
+header{background:#191d24;border-bottom:1px solid #303640;padding:22px 7%}
 .logo{font-size:30px;font-weight:900;color:#fff}
 .logo span{color:#00a2ff}
 .subtitle{color:#929eae;font-size:12px;margin-top:5px}
-nav{
-  background:#202630;
-  padding:13px 7%;
-  display:flex;
-  gap:25px;
-  border-bottom:1px solid #343c48;
-}
+nav{background:#202630;padding:13px 7%;display:flex;gap:25px;border-bottom:1px solid #343c48}
 nav a{color:#b8c3d1;text-decoration:none;font-size:14px}
 nav a:hover{color:#00a2ff}
 main{max-width:1050px;margin:35px auto;padding:0 18px}
 h1{font-size:26px;margin-bottom:8px}
 .description{color:#929eae;margin-bottom:25px}
-.search{
-  display:flex;
-  gap:10px;
-  margin-bottom:25px;
-}
-input{
-  background:#1c222b;
-  border:1px solid #394451;
-  border-radius:5px;
-  padding:14px;
-  color:white;
-  width:100%;
-  font-size:15px;
-}
-button{
-  background:#087fc4;
-  border:0;
-  color:white;
-  border-radius:5px;
-  padding:12px 18px;
-  cursor:pointer;
-  font-weight:bold;
-}
+.search{display:flex;gap:10px;margin-bottom:25px}
+input{background:#1c222b;border:1px solid #394451;border-radius:5px;padding:14px;color:white;width:100%;font-size:15px}
+button{background:#087fc4;border:0;color:white;border-radius:5px;padding:12px 18px;cursor:pointer;font-weight:bold}
 button:hover{background:#009eea}
-.categories{
-  display:flex;
-  gap:9px;
-  flex-wrap:wrap;
-  margin-bottom:25px;
-}
-.tag{
-  background:#202a35;
-  border:1px solid #354454;
-  color:#b8c9d9;
-  border-radius:4px;
-  padding:7px 12px;
-  font-size:12px;
-  cursor:pointer;
-}
-.tag.active{
-  background:#087fc4;
-  color:white;
-}
-.section-title{
-  border-bottom:1px solid #343c48;
-  padding-bottom:12px;
-  margin-bottom:15px;
-}
-.audio-card{
-  background:#191e26;
-  border:1px solid #303a46;
-  border-radius:7px;
-  padding:19px;
-  margin-bottom:13px;
-}
-.audio-top{
-  display:flex;
-  justify-content:space-between;
-  gap:15px;
-}
+.categories{display:flex;gap:9px;flex-wrap:wrap;margin-bottom:25px}
+.tag{background:#202a35;border:1px solid #354454;color:#b8c9d9;border-radius:4px;padding:7px 12px;font-size:12px;cursor:pointer}
+.tag.active{background:#087fc4;color:white}
+.section-title{border-bottom:1px solid #343c48;padding-bottom:12px;margin-bottom:15px}
+.audio-card{background:#191e26;border:1px solid #303a46;border-radius:7px;padding:19px;margin-bottom:13px}
+.audio-top{display:flex;justify-content:space-between;gap:15px}
 .audio-name{font-size:17px;font-weight:bold}
 .audio-id{color:#929eae;font-size:13px;margin-top:8px}
-.audio-tags{
-  display:flex;
-  gap:7px;
-  margin-top:13px;
-  flex-wrap:wrap;
-}
-.audio-tags span{
-  color:#75caff;
-  background:#152b3b;
-  padding:5px 9px;
-  border-radius:4px;
-  font-size:11px;
-}
+.audio-tags{display:flex;gap:7px;margin-top:13px;flex-wrap:wrap}
+.audio-tags span{color:#75caff;background:#152b3b;padding:5px 9px;border-radius:4px;font-size:11px}
 .copy{align-self:center;white-space:nowrap}
 #message{color:#929eae;margin:15px 0}
-footer{
-  text-align:center;
-  color:#657181;
-  padding:35px;
-  font-size:12px;
-}
+footer{text-align:center;color:#657181;padding:35px;font-size:12px}
 @media(max-width:500px){
-  .audio-top{flex-direction:column}
-  .copy{align-self:flex-start}
-  nav{gap:15px}
-  .search{flex-direction:column}
+.audio-top{flex-direction:column}
+.copy{align-self:flex-start}
+nav{gap:15px}
+.search{flex-direction:column}
 }
 </style>
 </head>
-
 <body>
+
 <header>
-  <div class="logo">FJOT<span>.</span></div>
-  <div class="subtitle">ROBLOX AUDIO ARCHIVE</div>
+<div class="logo">FJOT<span>.</span></div>
+<div class="subtitle">ROBLOX AUDIO ARCHIVE</div>
 </header>
 
 <nav>
-  <a href="#">Home</a>
-  <a href="#archive">Archive</a>
-  <a href="#categories">Categories</a>
+<a href="#">Home</a>
+<a href="#archive">Archive</a>
+<a href="#categories">Categories</a>
 </nav>
 
 <main>
-  <h1>Roblox Audio Archive</h1>
-  <p class="description">
-    Discover and browse archived Roblox audio IDs.
-  </p>
+<h1>Roblox Audio Archive</h1>
+<p class="description">Discover and browse archived Roblox audio IDs.</p>
 
-  <div class="search">
-    <input
-      id="search"
-      placeholder="Search songs, artists, or audio IDs..."
-    >
-    <button onclick="renderSongs()">Search</button>
-  </div>
+<div class="search">
+<input id="search" placeholder="Search songs, artists, or audio IDs...">
+<button onclick="renderSongs()">Search</button>
+</div>
 
-  <div class="categories" id="categories">
-    <button class="tag active" onclick="chooseCategory('All')">
-      All Audio
-    </button>
-  </div>
+<div class="categories" id="categories"></div>
 
-  <h2 class="section-title" id="archive">Recently Archived</h2>
+<h2 class="section-title" id="archive">Recently Archived</h2>
+<p id="message">Loading archive...</p>
+<div id="audio-list"></div>
 
-  <p id="message">Loading archive...</p>
-  <div id="audio-list"></div>
-  <p id="empty" style="display:none;color:#929eae">
-    No matching audio found.
-  </p>
+<p id="empty" style="display:none;color:#929eae">
+No matching audio found.
+</p>
 </main>
 
 <footer>FJOT © 2026 · Roblox Audio Archive</footer>
 
-<!-- Supabase library -->
 <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-
 <script>
 const FJOT_PROJECT_URL =
-  "https://cjbwypyocpwczsxwoguj.supabase.co";
+"https://cjbwypyocpwczsxwoguj.supabase.co";
 
 const FJOT_PUBLISHABLE_KEY =
-  "sb_publishable_gDIwBQK3NWbs1CoRcy2zSw_cKQL6mlO";
+"sb_publishable_gDIwBQK3NWbs1CoRcy2zSw_cKQL6mlO";
 
 const fjotSupabaseClient = window.supabase.createClient(
-  FJOT_PROJECT_URL,
-  FJOT_PUBLISHABLE_KEY
+FJOT_PROJECT_URL,
+FJOT_PUBLISHABLE_KEY
 );
 
 let songs = [];
 let selectedCategory = "All";
 
 async function loadSongs() {
-  const message = document.getElementById("message");
+const message = document.getElementById("message");
+message.textContent = "Loading archive...";
 
-  message.textContent = "Loading archive...";
+const {data, error} = await fjotSupabaseClient
+.from("songs")
+.select("*")
+.order("id", {ascending:false});
 
-  const { data, error } = await fjotSupabaseClient
-    .from("songs")
-    .select("*")
-    .order("id", { ascending: false });
+if(error) {
+console.error(error);
+message.textContent = "Supabase error: " + error.message;
+return;
+}
 
-  if (error) {
-    console.error(error);
-    message.textContent = "Supabase error: " + error.message;
-    return;
-  }
+// Hide broken entries, but keep them in Supabase.
+songs = (data || []).filter(song =>
+String(song.status || "Unknown").toLowerCase() !== "broken"
+);
 
-  songs = data || [];
-  message.textContent = songs.length
-    ? songs.length + " audio entries found."
-    : "No songs have been added yet.";
+message.textContent = songs.length
+? songs.length + " audio entries found."
+: "No songs have been added yet.";
 
-  createCategoryButtons();
-  renderSongs();
+createCategoryButtons();
+renderSongs();
 }
 
 function getCategories(song) {
-  return (song.category || "")
-    .split(",")
-    .map(category => category.trim())
-    .filter(Boolean);
+return (song.category || "")
+.split(",")
+.map(category => category.trim())
+.filter(Boolean);
 }
 
 function createCategoryButtons() {
-  const container = document.getElementById("categories");
-  const categories = [
-    ...new Set(songs.flatMap(getCategories))
-  ].sort();
+const container = document.getElementById("categories");
 
-  container.innerHTML = "";
+const categories = [
+...new Set(songs.flatMap(getCategories))
+].sort();
 
-  addCategoryButton("All", "All Audio");
+container.innerHTML = "";
+addCategoryButton("All", "All Audio");
 
-  categories.forEach(category => {
-    addCategoryButton(category, category);
-  });
+categories.forEach(category => {
+addCategoryButton(category, category);
+});
 }
 
 function addCategoryButton(value, label) {
-  const button = document.createElement("button");
-  button.className =
-    "tag" + (selectedCategory === value ? " active" : "");
-  button.textContent = label;
+const button = document.createElement("button");
 
-  button.onclick = () => chooseCategory(value);
+button.className =
+"tag" + (selectedCategory === value ? " active" : "");
 
-  document.getElementById("categories").appendChild(button);
+button.textContent = label;
+button.onclick = () => chooseCategory(value);
+
+document.getElementById("categories").appendChild(button);
 }
 
 function chooseCategory(category) {
-  selectedCategory = category;
-  createCategoryButtons();
-  renderSongs();
+selectedCategory = category;
+createCategoryButtons();
+renderSongs();
 }
 
 function renderSongs() {
-  const query = document
-    .getElementById("search")
-    .value.toLowerCase()
-    .trim();
+const query = document.getElementById("search").value
+.toLowerCase().trim();
 
-  const list = document.getElementById("audio-list");
-  const empty = document.getElementById("empty");
+const list = document.getElementById("audio-list");
+const empty = document.getElementById("empty");
 
-  list.innerHTML = "";
+list.innerHTML = "";
 
-  const filtered = songs.filter(song => {
-    const searchable = [
-      song.title,
-      song.artist,
-      song.audio_id,
-      song.category
-    ].join(" ").toLowerCase();
+const filtered = songs.filter(song => {
+const searchable = [
+song.title,
+song.artist,
+song.audio_id,
+song.category
+].join(" ").toLowerCase();
 
-    const matchesSearch = searchable.includes(query);
+const matchesSearch = searchable.includes(query);
 
-    const matchesCategory =
-      selectedCategory === "All" ||
-      getCategories(song).includes(selectedCategory);
+const matchesCategory =
+selectedCategory === "All" ||
+getCategories(song).includes(selectedCategory);
 
-    return matchesSearch && matchesCategory;
-  });
+return matchesSearch && matchesCategory;
+});
 
-  filtered.forEach(song => {
-    const card = document.createElement("div");
-    card.className = "audio-card";
+filtered.forEach(song => {
+const card = document.createElement("div");
+card.className = "audio-card";
 
-    const top = document.createElement("div");
-    top.className = "audio-top";
+const top = document.createElement("div");
+top.className = "audio-top";
 
-    const info = document.createElement("div");
+const info = document.createElement("div");
 
-    const name = document.createElement("div");
-    name.className = "audio-name";
-    name.textContent =
-      (song.artist || "Unknown Artist") +
-      " - " +
-      (song.title || "Untitled");
+const name = document.createElement("div");
+name.className = "audio-name";
+name.textContent =
+(song.artist || "Unknown Artist") +
+" - " +
+(song.title || "Untitled");
 
-    const id = document.createElement("div");
-    id.className = "audio-id";
-    id.textContent = "Audio ID: " + song.audio_id;
+const id = document.createElement("div");
+id.className = "audio-id";
+id.textContent = "Audio ID: " + song.audio_id;
 
-    const tags = document.createElement("div");
-    tags.className = "audio-tags";
+const tags = document.createElement("div");
+tags.className = "audio-tags";
 
-    getCategories(song).forEach(category => {
-      const tag = document.createElement("span");
-      tag.textContent = category;
-      tags.appendChild(tag);
-    });
+getCategories(song).forEach(category => {
+const tag = document.createElement("span");
+tag.textContent = category;
+tags.appendChild(tag);
+});
 
-    const copy = document.createElement("button");
-    copy.className = "copy";
-    copy.textContent = "Copy ID";
+const copy = document.createElement("button");
+copy.className = "copy";
+copy.textContent = "Copy ID";
+copy.onclick = () => copyID(song.audio_id, copy);
 
-    copy.onclick = () => copyID(song.audio_id, copy);
+info.appendChild(name);
+info.appendChild(id);
+info.appendChild(tags);
 
-    info.appendChild(name);
-    info.appendChild(id);
-    info.appendChild(tags);
+top.appendChild(info);
+top.appendChild(copy);
+card.appendChild(top);
+list.appendChild(card);
+});
 
-    top.appendChild(info);
-    top.appendChild(copy);
-    card.appendChild(top);
-
-    list.appendChild(card);
-  });
-
-  empty.style.display = filtered.length ? "none" : "block";
+empty.style.display = filtered.length ? "none" : "block";
 }
 
 async function copyID(id, button) {
-  try {
-    await navigator.clipboard.writeText(String(id));
-    button.textContent = "Copied!";
-    setTimeout(() => button.textContent = "Copy ID", 1200);
-  } catch (error) {
-    button.textContent = "Copy failed";
-  }
+try {
+await navigator.clipboard.writeText(String(id));
+button.textContent = "Copied!";
+setTimeout(() => button.textContent = "Copy ID", 1200);
+} catch(error) {
+button.textContent = "Copy failed";
+}
 }
 
 document.getElementById("search").addEventListener(
-  "input",
-  renderSongs
+"input",
+renderSongs
 );
 
 loadSongs();
