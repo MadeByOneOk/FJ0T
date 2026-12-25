@@ -200,8 +200,7 @@ async function loadSongs() {
 
   if (error) {
     console.error(error);
-    message.textContent =
-      "Could not load songs. Check your Supabase settings.";
+    message.textContent = "Supabase error: " + error.message;
     return;
   }
 
